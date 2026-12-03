@@ -24,16 +24,20 @@ public class Day2 : IDay
     {
         var waypoints = (Console.ReadLine() ?? "").ToCharArray().GroupBy(x => x).Select(x => new { Waypoint = x.Key, Count = x.Count() }).ToList();
         var count = "roygbv".Length;
+        var lastUsedWaypoint = 'r';
         var distance = 0;
         do
         {
-            var next = BigestWaypointDistance('r', waypoints.Where(x => x.Count > 0).Select(x => x.Waypoint).ToArray());
-            distance += next.Item1 + ((waypoints[next.Item2].Count - 1) * count);
-            waypoints[next.Item2] = waypoints[next.Item2] with{Count = 0};
-            
+            var next = BigestWaypointDistance(lastUsedWaypoint, waypoints.Where(x => x.Count > 0).Select(x => x.Waypoint).ToArray());
+            var selectedWaypoint = waypoints.FirstOrDefault(w => w.Waypoint == next.Item2);
+            if (selectedWaypoint != null)
+            {
+                distance += next.Item1 + ((selectedWaypoint.Count - 1) * count);
+                lastUsedWaypoint = selectedWaypoint.Waypoint;
+                waypoints.Remove(selectedWaypoint);
+                Console.WriteLine($"Waypoint: {selectedWaypoint.Waypoint}, Distance: {next.Item1}, Count: {selectedWaypoint.Count}, TotalDistance = {distance}");
+            }
         } while (waypoints.Any(w => w.Count > 0));
-        
-        Console.WriteLine(distance);
     }
 
     private (int, char) BigestWaypointDistance(
@@ -45,7 +49,7 @@ public class Day2 : IDay
         var max = new Tuple<int, char>(0, ' ');
         foreach (var possibleWaypoint in possibleWaypoints)
         {
-            var distance = waypoints.Skip(currentIndex+1).ToList().IndexOf(possibleWaypoint)+1;
+            var distance = waypoints.Skip(currentIndex + 1).ToList().IndexOf(possibleWaypoint) + 1;
             if (distance > max.Item1)
             {
                 max = new Tuple<int, char>(distance, possibleWaypoint);
