@@ -2,42 +2,51 @@
 
 public class Day2 : IDay
 {
-    public void Part1()
+    public void Part1(List<string> inputLines)
     {
-        var program = Console.ReadLine() ?? "";
-        var waypoints = Waypoints("roygbv");
-        waypoints.MoveNext();
-        var distance = 0;
-        foreach (var nextWaypoint in program)
+        foreach (var inputLine in inputLines)
         {
-            do
+            var program = inputLine;
+            var waypoints = Waypoints("roygbv");
+            waypoints.MoveNext();
+            var distance = 0;
+            foreach (var nextWaypoint in program)
             {
-                waypoints.MoveNext();
-                distance += 1;
-            } while (waypoints.Current != nextWaypoint);
-        }
+                do
+                {
+                    waypoints.MoveNext();
+                    distance += 1;
+                } while (waypoints.Current != nextWaypoint);
+            }
 
-        Console.WriteLine(distance);
+            Console.WriteLine(distance);
+        }
     }
 
-    public void Part2()
+    public void Part2(List<string> inputLines)
     {
-        var waypoints = (Console.ReadLine() ?? "").ToCharArray().GroupBy(x => x).Select(x => new { Waypoint = x.Key, Count = x.Count() }).ToList();
-        var count = "roygbv".Length;
-        var lastUsedWaypoint = 'r';
-        var distance = 0;
-        do
+        foreach (var inputLine in inputLines)
         {
-            var next = BigestWaypointDistance(lastUsedWaypoint, waypoints.Where(x => x.Count > 0).Select(x => x.Waypoint).ToArray());
-            var selectedWaypoint = waypoints.FirstOrDefault(w => w.Waypoint == next.Item2);
-            if (selectedWaypoint != null)
+            var waypoints = inputLine.ToCharArray().GroupBy(x => x)
+                .Select(x => new { Waypoint = x.Key, Count = x.Count() }).ToList();
+            var count = "roygbv".Length;
+            var lastUsedWaypoint = 'r';
+            var distance = 0;
+            do
             {
-                distance += next.Item1 + ((selectedWaypoint.Count - 1) * count);
-                lastUsedWaypoint = selectedWaypoint.Waypoint;
-                waypoints.Remove(selectedWaypoint);
-                Console.WriteLine($"Waypoint: {selectedWaypoint.Waypoint}, Distance: {next.Item1}, Count: {selectedWaypoint.Count}, TotalDistance = {distance}");
-            }
-        } while (waypoints.Any(w => w.Count > 0));
+                var next = BigestWaypointDistance(lastUsedWaypoint,
+                    waypoints.Where(x => x.Count > 0).Select(x => x.Waypoint).ToArray());
+                var selectedWaypoint = waypoints.FirstOrDefault(w => w.Waypoint == next.Item2);
+                if (selectedWaypoint != null)
+                {
+                    distance += next.Item1 + ((selectedWaypoint.Count - 1) * count);
+                    lastUsedWaypoint = selectedWaypoint.Waypoint;
+                    waypoints.Remove(selectedWaypoint);
+                    Console.WriteLine(
+                        $"Waypoint: {selectedWaypoint.Waypoint}, Distance: {next.Item1}, Count: {selectedWaypoint.Count}, TotalDistance = {distance}");
+                }
+            } while (waypoints.Any(w => w.Count > 0));
+        }
     }
 
     private (int, char) BigestWaypointDistance(

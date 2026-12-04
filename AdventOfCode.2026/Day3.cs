@@ -4,9 +4,9 @@ namespace AdventOfCode._2026;
 
 public class Day3 : IDay
 {
-    public void Part1()
+    public void Part1(List<string> inputLines)
     {
-        var forest = GetForest("Input/Day3_1.txt");
+        var forest = GetForest(inputLines);
         int totalCount = 0;
         for (var row = 0; row < forest.GetLength(0); row++)
         {
@@ -25,9 +25,9 @@ public class Day3 : IDay
         Console.WriteLine($"Total squares found: {totalCount}");
     }
 
-    public void Part2()
+    public void Part2(List<string> inputLines)
     {
-        var forest = GetForest("Input/Day3_2.txt");
+        var forest = GetForest(inputLines);
         var totalCount = 0;
         for (var row = 0; row < forest.GetLength(0)-1; row++)
         {
@@ -160,10 +160,9 @@ public class Day3 : IDay
                && forest[row + side, tree + side];
     }
 
-    private bool[,] GetForest(string file)
+    private bool[,] GetForest(List<string> rows)
     {
-        var rows = File.ReadAllLines(file);
-        bool[,] forest = new bool[rows.Length, rows[0].Length];
+        bool[,] forest = new bool[rows.Count, rows[0].Length];
         foreach (var row in rows.Index())
         {
             foreach (var tree in row.Item.Index())

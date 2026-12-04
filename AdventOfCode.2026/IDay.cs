@@ -2,6 +2,6 @@
 
 public interface IDay
 {
-    void Part1();
-    void Part2();
+    void Part1(List<string> inputLines);
+    void Part2(List<string> inputLines);
 }

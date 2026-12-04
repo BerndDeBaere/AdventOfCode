@@ -6,12 +6,10 @@ public class Day4 : IDay
 {
     private readonly char[] _allowedColors = ['r', 'o', 'y', 'g', 'b', 'v'];
 
-    public void Part1()
+    public void Part1(List<string> inputLines)
     {
-        Console.WriteLine("start");
-
         var totalCount = 0;
-        foreach (var input in File.ReadAllLines(@"C:\Users\BerndDeBaere\Desktop\AdventOfCode\input.txt.txt"))
+        foreach (var input in inputLines)
         {
             Dictionary<char, List<int>> charIndexes = new Dictionary<char, List<int>>();
             foreach (var c in input.Index())
@@ -61,18 +59,9 @@ public class Day4 : IDay
         Console.WriteLine($"Totale aantal instructies: {totalCount}");
     }
 
-    public void Part2()
+    public void Part2(List<string> inputLines)
     {
-        Console.WriteLine("start");
-
-        var totalCount = 0;
-        StringBuilder sb = new StringBuilder();
-        foreach (var inputline in File.ReadAllLines(@"C:\Users\BerndDeBaere\Desktop\AdventOfCode\input.txt.txt"))
-        {
-            sb.Append(inputline);
-        }
-
-        var input = sb.ToString();
+        var input = string.Join("", inputLines);
 
         Dictionary<char, List<int>> charIndexes = new Dictionary<char, List<int>>();
         foreach (var c in input.Index())
