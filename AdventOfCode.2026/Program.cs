@@ -9,7 +9,7 @@ ExecuteWithSimpleTiming(() => day.Part2(inputLines));
 
 void ExecuteWithSimpleTiming(Action action)
 {
-    Console.WriteLine("Exectuion started");
+    Console.WriteLine("Execution started");
     var stopwatch = System.Diagnostics.Stopwatch.StartNew();
     action();
     stopwatch.Stop();
