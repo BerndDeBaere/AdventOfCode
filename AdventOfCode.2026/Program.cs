@@ -1,9 +1,18 @@
-﻿using System.Diagnostics;
-using AdventOfCode._2026;
+﻿using AdventOfCode._2026;
 
-Stopwatch watch = new Stopwatch();
 IDay day = new Day4();
 List<string> inputLines = File.ReadAllLines(@"C:\Users\BerndDeBaere\Desktop\AdventOfCode\input.txt.txt").ToList();
-day.Part1(inputLines);
-day.Part2(inputLines);
-Console.Write("Done!");
+ExecuteWithSimpleTiming(() => day.Part2(inputLines));
+
+// Benchmark (run in Release)
+// BenchmarkDotNet.Running.BenchmarkRunner.Run<DayBenchmarks<Day4>>();
+
+void ExecuteWithSimpleTiming(Action action)
+{
+    Console.WriteLine("Exectuion started");
+    var stopwatch = System.Diagnostics.Stopwatch.StartNew();
+    action();
+    stopwatch.Stop();
+    Console.WriteLine($"Execution time: {stopwatch.ElapsedMilliseconds} ms");
+}
+
