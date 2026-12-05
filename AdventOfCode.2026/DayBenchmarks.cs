@@ -11,7 +11,7 @@ public class DayBenchmarks<TDay> where TDay : IDay, new()
     [GlobalSetup]
     public void Setup()
     {
-        _inputLines = File.ReadAllLines(@"C:\Users\BerndDeBaere\Desktop\AdventOfCode\input.txt.txt").ToList();
+        _inputLines = File.ReadAllLines(@"C:\Users\BerndDeBaere\Desktop\AdventOfCode\input.txt").ToList();
         Console.SetOut(TextWriter.Null); // hide the solutions' Console output
     }
 
