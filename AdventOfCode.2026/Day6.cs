@@ -16,39 +16,38 @@ public class Day6 : IDay
     {
         var connections = ParseConnections(inputLines);
         var original = CalculateGrid(connections);
-        DoChecksWithFlips(original.Rotate90().FlipRows());
+        var checkDigit = 2026;
+        DoChecksWithFlips(original,checkDigit);
 
         var rotated = original.Rotate90();
-        DoChecksWithFlips(rotated);
+        DoChecksWithFlips(rotated,checkDigit);
         
         rotated = rotated.Rotate90();
-        DoChecksWithFlips(rotated);
+        DoChecksWithFlips(rotated,checkDigit);
         
         rotated = rotated.Rotate90();
-        DoChecksWithFlips(rotated);
+        DoChecksWithFlips(rotated,checkDigit);
     }
 
-    public bool DoChecksWithFlips(int[,] grid)
+    public bool DoChecksWithFlips(int[,] grid, int checkDigit)
     {
-        // const int result = 7;
-        const int result = 2026;
         if (Check(grid, out var coordinates, out var offset1, out var offset2))
         {
-            Console.WriteLine($"{coordinates[result].Item1 + offset1} {coordinates[result].Item2 + offset2}");
+            Console.WriteLine($"{coordinates[checkDigit].Item1 + offset1} {coordinates[checkDigit].Item2 + offset2}");
             return true;
         }
 
         var flipedColumns = grid.FlipColumns();
         if (Check(flipedColumns, out coordinates, out offset1, out offset2))
         {
-            Console.WriteLine($"{coordinates[result].Item1 + offset1} {coordinates[result].Item2 + offset2}");
+            Console.WriteLine($"{coordinates[checkDigit].Item1 + offset1} {coordinates[checkDigit].Item2 + offset2}");
             return true;
         }
 
         var flipedRows = grid.FlipRows();
         if (Check(flipedRows, out coordinates, out offset1, out offset2))
         {
-            Console.WriteLine($"{coordinates[result].Item1 + offset1} {coordinates[result].Item2 + offset2}");
+            Console.WriteLine($"{coordinates[checkDigit].Item1 + offset1} {coordinates[checkDigit].Item2 + offset2}");
             return true;
         }
 
