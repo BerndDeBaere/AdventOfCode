@@ -1,6 +1,6 @@
 ﻿using AdventOfCode._2026;
 
-IDay day = new Day5();
+IDay day = new Day6();
 List<string> inputLines = File.ReadAllLines(@"C:\Users\BerndDeBaere\Desktop\AdventOfCode\input.txt").ToList();
 ExecuteWithSimpleTiming(() => day.Part2(inputLines));
 
