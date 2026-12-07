@@ -1,6 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using System.Text.RegularExpressions;
-using Perfolizer.Mathematics.Distributions.ContinuousDistributions;
+﻿using System.Text.RegularExpressions;
 
 namespace AdventOfCode._2026;
 
@@ -17,8 +15,9 @@ public class Day7 : IDay
     public void Part2(List<string> inputLines)
     {
         var allInstructions = inputLines.Select(line => new Instruction(line)).ToList();
-        allInstructions.AddRange(GetEquals(allInstructions));
         allInstructions.AddRange(GetReverseInstructions(allInstructions));
+        allInstructions.AddRange(GetEquals(allInstructions));
+        // allInstructions.AddRange(GetReverseInstructions(allInstructions));
         var instructions = allInstructions.GroupBy(x => x.SolvesFor).ToDictionary(x => x.Key, x => x.OrderBy(o => o.Prio).ToList());
         var firstOrDefault = instructions["X"].Select(x => x.GetLocation(instructions, new HashSet<Instruction>())).FirstOrDefault(x => x.HasValue);
         Console.WriteLine($"Result: {firstOrDefault?.x}, {firstOrDefault?.y}");
@@ -32,7 +31,14 @@ public class Day7 : IDay
 
     private List<Instruction> GetEquals(List<Instruction> instructions)
     {
-        return instructions.SelectMany(x => instructions.Except([x]).SelectMany(y => x.GetEquals(y))).ToList();
+        return instructions.Join(
+            instructions,
+            x => true,
+            x => true,
+            (
+                x,
+                y) => x != y ? x.GetEquals(y) : []
+        ).SelectMany(x => x).ToList();
     }
 
     private class Instruction
@@ -89,31 +95,42 @@ public class Day7 : IDay
             }
         }
 
-        public List<Instruction> GetEquals(
-            Instruction instruction)
+        public List<Instruction> GetEquals(Instruction instruction)
         {
             var equalInstruction = new List<Instruction>();
             if (instruction.Type == InstructionType.OffsetToLocation && Type == InstructionType.OffsetToLocation)
             {
                 if (OffsetLocation == instruction.OffsetLocation &&
                     Offset.Item1 == instruction.Offset.Item1 &&
-                    Offset.Item2 == instruction.Offset.Item2)
+                    Offset.Item2 == instruction.Offset.Item2 &&
+                    SolvesFor != instruction.SolvesFor)
                 {
                     equalInstruction.Add(CreateEqual(SolvesFor, instruction.SolvesFor));
                     return equalInstruction;
                 }
-                
-                if(SolvesFor == instruction.OffsetLocation &&
-                   Offset.Item1 == instruction.Offset.Item1 * -1 &&
-                   Offset.Item2 == instruction.Offset.Item2 * -1
+
+                if (SolvesFor == instruction.OffsetLocation &&
+                    Offset.Item1 == instruction.Offset.Item1 * -1 &&
+                    Offset.Item2 == instruction.Offset.Item2 * -1 &&
+                    OffsetLocation != instruction.SolvesFor &&
+                    SolvesFor != instruction.OffsetLocation
                    )
                 {
                     equalInstruction.Add(CreateEqual(OffsetLocation, instruction.SolvesFor));
                     equalInstruction.Add(CreateEqual(instruction.SolvesFor, OffsetLocation));
                     return equalInstruction;
                 }
-            }
 
+                if (SolvesFor == instruction.SolvesFor &&
+                    OffsetLocation != instruction.OffsetLocation &&
+                    Offset.Item1 == instruction.Offset.Item1 &&
+                    Offset.Item2 == instruction.Offset.Item2)
+                {
+                    equalInstruction.Add(CreateEqual(OffsetLocation, instruction.OffsetLocation));
+                    return equalInstruction;
+                }
+            }
+            
             if (instruction.Type == InstructionType.BetweenLocation && Type == InstructionType.BetweenLocation)
             {
                 if(Between.Item1 == instruction.Between.Item1 &&
@@ -213,7 +230,8 @@ public class Day7 : IDay
                 case InstructionType.Equal:
                     if (instructions.TryGetValue(EqualsTo, out var equalsToInstructions))
                     {
-                        var equalsSolution = equalsToInstructions.Select(x => x.GetLocation(instructions, visitedInstructions))
+                        var visited = new HashSet<Instruction>(visitedInstructions) { this };
+                        var equalsSolution = equalsToInstructions.Select(x => x.GetLocation(instructions, visited))
                             .FirstOrDefault(x => x.HasValue);
                         if (equalsSolution.HasValue)
                         {
