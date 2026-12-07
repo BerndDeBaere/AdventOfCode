@@ -19,7 +19,7 @@ public class Day7 : IDay
         var allInstructions = inputLines.Select(line => new Instruction(line)).ToList();
         allInstructions.AddRange(GetEquals(allInstructions));
         allInstructions.AddRange(GetReverseInstructions(allInstructions));
-        var instructions = allInstructions.GroupBy(x => x.SolvesFor).ToDictionary(x => x.Key, x => x.OrderBy(o => o.Priority).ToList());
+        var instructions = allInstructions.GroupBy(x => x.SolvesFor).ToDictionary(x => x.Key, x => x.OrderBy(o => o.Prio).ToList());
         var firstOrDefault = instructions["X"].Select(x => x.GetLocation(instructions, new HashSet<Instruction>())).FirstOrDefault(x => x.HasValue);
         Console.WriteLine($"Result: {firstOrDefault?.x}, {firstOrDefault?.y}");
     }
@@ -51,16 +51,13 @@ public class Day7 : IDay
 
         public int Prio => Type switch
         {
-            InstructionType.ExactLocation => 1 + (IsReverse ? 10 : 0),
-            InstructionType.Equal => 2 + (IsReverse ? 10 : 0),
-            InstructionType.OffsetToLocation => 3 + (IsReverse ? 10 : 0),
-            InstructionType.BetweenLocation => 4 + (IsReverse ? 10 : 0),
-            InstructionType.Mirror => 5 + (IsReverse ? 10 : 0),
+            InstructionType.ExactLocation => 1,
+            InstructionType.Equal => 2,
+            InstructionType.OffsetToLocation => 3,
+            InstructionType.BetweenLocation => 4,
+            InstructionType.Mirror => 5,
             _ => throw new ArgumentOutOfRangeException()
         };
-
-        public bool IsReverse { get; set; }
-        public int Priority { get; set; }
 
         public Instruction(string instruction)
         {
@@ -182,14 +179,14 @@ public class Day7 : IDay
                         (Offset.Item1 * -1, Offset.Item2 * -1)
                     );
                     break;
-                case InstructionType.Mirror:
+                case InstructionType.BetweenLocation:
                     yield return CreateMirror(
                         Between.Item1,
                         SolvesFor,
                         Between.Item2
                     );
                     yield return CreateMirror(
-                        Between.Item1,
+                        Between.Item2,
                         SolvesFor,
                         Between.Item1
                     );
