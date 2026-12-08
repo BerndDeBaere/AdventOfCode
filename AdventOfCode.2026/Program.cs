@@ -1,11 +1,11 @@
 ﻿using AdventOfCode._2026;
 
-IDay day = new Day7();
-List<string> inputLines = File.ReadAllLines(@"D:\Users\bernd.debaere\Desktop\input.txt").ToList();
-ExecuteWithSimpleTiming(() => day.Part2(inputLines));
+IDay day = new Day8();
+List<string> inputLines = File.ReadAllLines(@"C:\Users\BerndDeBaere\Desktop\AdventOfCode\input.txt").ToList();
+ExecuteWithSimpleTiming(() => day.Part1(inputLines));
 
 // Benchmark (run in Release)
-// BenchmarkDotNet.Running.BenchmarkRunner.Run<DayBenchmarks<Day4>>();
+// BenchmarkDotNet.Running.BenchmarkRunner.Run<DayBenchmarks<Day6>>();
 
 void ExecuteWithSimpleTiming(Action action)
 {
