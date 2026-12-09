@@ -1,7 +1,7 @@
 ﻿using AdventOfCode._2026;
 
-IDay day = new Day8();
-List<string> inputLines = File.ReadAllLines(@"C:\Users\BerndDeBaere\Desktop\AdventOfCode\input.txt").ToList();
+IDay day = new Day9();
+List<string> inputLines = File.ReadAllLines(@"D:\Users\bernd.debaere\Desktop\input.txt").ToList();
 ExecuteWithSimpleTiming(() => day.Part1(inputLines));
 
 // Benchmark (run in Release)

@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace AdventOfCode.Helpers.Grid;
 
 public class Grid<T> where T : class
