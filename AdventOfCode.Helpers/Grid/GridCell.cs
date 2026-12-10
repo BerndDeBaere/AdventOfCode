@@ -24,4 +24,24 @@ public class GridCell<T> where T : class
     public GridCell<T>? Right { get; set; }
 
     public GridCell<T>? NextInInputOrder { get; set; }
+
+    public IEnumerable<GridCell<T>> GetAllNeighbours()
+    {
+        if (Up != null)
+        {
+            yield return Up;
+        }
+        if (Right != null)
+        {
+            yield return Right;
+        }
+        if (Down != null)
+        {
+            yield return Down;
+        }
+        if (Left != null)
+        {
+            yield return Left;
+        }
+    }
 }

@@ -42,4 +42,20 @@ public static class GridHelper
             cell.Right = grid.GridCells.GetValueOrDefault((loc.row, loc.col + 1));
         }
     }
+
+    public static void Print<T>(
+        this Grid<T> grid,
+        Func<T, string> print) where T : class
+    {
+        var row = 0;
+        foreach (var gridCell in grid.CellsInInputOrder())
+        {
+            if (gridCell.Row != row)
+            {
+                Console.WriteLine();
+                row =  gridCell.Row;
+            }
+            Console.Write(print(gridCell.Value));
+        }
+    }
 }
